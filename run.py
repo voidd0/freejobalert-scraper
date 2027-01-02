@@ -36,6 +36,11 @@ def write(items, path):
             w.writerow({k: flat(v) for k, v in item.items()})
 
 
+def field(run, old, new):
+    """apify-client 3 returns the run as an object, version 2 as a dict."""
+    return run[old] if isinstance(run, dict) else getattr(run, new)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("input", nargs="?", default="input.json", help="the Actor input as a JSON file")
@@ -52,9 +57,9 @@ def main(argv=None):
         run_input[MAX_KEY] = a.max_items
     client = ApifyClient(token)
     run = client.actor(ACTOR).call(run_input=run_input)
-    items = list(client.dataset(run["defaultDatasetId"]).iterate_items())
+    items = list(client.dataset(field(run, "defaultDatasetId", "default_dataset_id")).iterate_items())
     write(items, a.output)
-    print(f"{len(items)} results written to {a.output} (run status {run['status']})")
+    print(f"{len(items)} results written to {a.output} (run status {field(run, 'status', 'status')})")
     return 0
 
 
