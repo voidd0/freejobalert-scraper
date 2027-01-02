@@ -37,6 +37,7 @@ The example input (`input.json`):
 | Field | Type | What it does |
 | --- | --- | --- |
 | `sections` | array | Sections of FreeJobAlert's Latest Notifications: Banks, Other Govt Finance, UPSC, SSC, Other All India, All India Fellow, Defence, Railways, Medical Jobs or... |
+| `allSections` | boolean | Read all 44 sections, whatever Sections holds. |
 | `pageUrls` | array | Optional FreeJobAlert topic pages, by name or link: bank-jobs, railway-jobs, teaching-faculty-jobs, engineering-jobs, police-defence-jobs, government-jobs or... |
 | `keywords` | array | Optional words such as SBI, Clerk, Constable, Teacher or Nursing, matched on the board, the post, the notice title, the qualification and the advertisement n... |
 | `qualifications` | array | Optional: only notices asking one of these, as FreeJobAlert writes them, such as 10TH, 12TH, ITI, Diploma, Graduate, B.Tech, MBBS or Nursing. |
@@ -44,8 +45,8 @@ The example input (`input.json`):
 | `postedWithinDays` | integer | Optional. Only notices posted in the last N days. |
 | `includeDetails` | boolean | Adds the organization's full name and website, city, state and postcode of the office, pay from and to, employment type and a short summary, one more request... |
 | `maxItems` | integer | The run stops after this many result rows. |
-| `onlyNew` | boolean | Skip rows that an earlier run with the same input, or with the same State key, already returned, so a scheduled run gives each new row once, with isNew true... |
-| `stateKey` | string | Optional, with Only new results: a name for the list of rows already returned. |
+| `onlyNew` | boolean | Skip rows that an earlier run with the same input, or with the same Feed name, already returned, so a scheduled run gives each new row once, with isNew true... |
+| `feedName` | string | Optional, with Only new results: a name for the list of rows already returned. |
 
 ## Output
 
@@ -122,7 +123,7 @@ The response is the JSON array of results.
 
 ## Cost
 
-The Actor is paid per result: **$2.23 per 1,000 results**, nothing per run. `maxItems` caps the rows, and so the cost, of one run. A new Apify account gets $5 of platform credit every month.
+The Actor is paid per result: **$2.00 per 1,000 results**, nothing per run. `maxItems` caps the rows, and so the cost, of one run. A new Apify account gets $5 of platform credit every month.
 
 ## License
 
